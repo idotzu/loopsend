@@ -1,0 +1,204 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>LoopSend</title>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&family=Roboto+Slab:wght@400;700&display=swap" rel="stylesheet">
+<style>
+* { box-sizing: border-box; margin: 0; padding: 0; }
+body {
+  font-family: 'Inter', sans-serif;
+  background: linear-gradient(135deg, #0f0f0f, #1a1a1a);
+  color: #fff;
+  display: flex;
+  min-height: 100vh;
+  transition: background 0.3s ease;
+}
+nav {
+  width: 200px;
+  background-color: #121212;
+  padding: 30px 15px;
+  display: flex;
+  flex-direction: column;
+  gap: 25px;
+  transition: width 0.3s ease;
+}
+nav img { height: 40px; margin-bottom: 35px; transition: transform 0.3s ease; }
+nav a {
+  color: #ccc;
+  text-decoration: none;
+  font-weight: 600;
+  font-size: 1.05rem;
+  padding: 10px 12px;
+  border-radius: 8px;
+  transition: background 0.3s ease, color 0.3s ease, transform 0.3s ease;
+}
+nav a:hover {
+  background-color: #5865f2;
+  color: #fff;
+  transform: translateX(5px);
+}
+main {
+  flex: 1;
+  padding: 40px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+.card {
+  background-color: #1a1a1a;
+  padding: 40px 30px;
+  border-radius: 16px;
+  box-shadow: 0 10px 25px rgba(0,0,0,0.5);
+  max-width: 600px;
+  width: 100%;
+  text-align: center;
+  margin-bottom: 60px;
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+.card:hover { transform: translateY(-5px); box-shadow: 0 12px 30px rgba(0,0,0,0.6); }
+.icon { width: 100px; margin-bottom: 1.5em; transition: transform 0.3s ease; }
+h1 {
+  font-family: 'Roboto Slab', serif;
+  font-size: 3rem;
+  margin-bottom: 20px;
+}
+.warning {
+  font-size: 1.5rem;
+  color: #ff4d4d;
+  font-weight: 700;
+  margin-bottom: 1em;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: color 0.3s ease;
+}
+.warning span { margin-right: 10px; }
+p { font-size: 1.125rem; line-height: 1.6; color: #e0e0e0; margin-bottom: 2em; transition: color 0.3s ease; }
+.btn {
+  display: inline-block;
+  background-color: #5865f2;
+  color: #fff;
+  font-weight: 600;
+  border: none;
+  padding: 0.75em 2em;
+  border-radius: 10px;
+  font-size: 1rem;
+  text-decoration: none;
+  transition: background 0.3s ease 0.1s, transform 0.3s ease 0.1s;
+}
+.btn:hover { background-color: #4752c4; transform: translateY(-3px); }
+.pricing {
+  width: 100%;
+  max-width: 1000px;
+  text-align: center;
+  margin-bottom: 60px;
+}
+.pricing h2 { font-size: 2.5rem; margin-bottom: 10px; font-weight: 700; }
+.pricing p { margin-bottom: 40px; color: #aaa; }
+.pricing-cards { display: flex; justify-content: center; gap: 30px; flex-wrap: wrap; }
+.card.plan {
+  background-color: #1a1a1a;
+  padding: 40px 30px;
+  border-radius: 16px;
+  width: 320px;
+  transition: all 0.3s ease;
+  border: 2px solid transparent;
+  box-shadow: 0 10px 25px rgba(0,0,0,0.5);
+  text-align: center;
+}
+.card.plan:hover {
+  border-color: #ffffff;
+  box-shadow: 0 10px 25px rgba(255,255,255,0.2);
+  transform: translateY(-5px);
+}
+.card.plan h3 { font-size: 1.5rem; margin-bottom: 20px; }
+.price { font-size: 2rem; margin-bottom: 25px; }
+.price span { font-size: 2.5rem; font-weight: 700; }
+.card.plan ul {
+  list-style: none;
+  padding: 0;
+  margin-bottom: 30px;
+  color: #ccc;
+  text-align: left;
+}
+.card.plan ul li {
+  margin-bottom: 10px;
+  position: relative;
+  padding-left: 20px;
+  transition: color 0.3s ease;
+}
+.card.plan ul li::before {
+  content: '✔';
+  position: absolute;
+  left: 0;
+  color: #5865f2;
+}
+footer { text-align: center; padding: 20px; font-size: 0.875rem; color: #888; }
+@media (max-width: 900px) { 
+  body { flex-direction: column; }
+  nav { width: 100%; flex-direction: row; justify-content: center; gap: 30px; padding: 15px; }
+  main { padding: 20px; }
+}
+@media (max-width: 650px) { 
+  .pricing-cards { flex-direction: column; align-items: center; }
+  h1 { font-size: 2.2rem; }
+  .warning { font-size: 1.25rem; }
+  p { font-size: 1rem; }
+  nav img { height: 35px; }
+}
+</style>
+</head>
+<body>
+<nav>
+  <img src="loopsend.png" alt="LoopSend Logo">
+  <a href="#dashboard" target="_blank" rel="noopener noreferrer">Dashboard</a>
+  <a href="#pricing" target="_blank" rel="noopener noreferrer">Pricing</a>
+  <a href="https://dsc.gg/loopsend" target="_blank" rel="noopener noreferrer">Join Discord</a>
+</nav>
+<main>
+  <div class="card" id="dashboard">
+    <img src="loopsend.png" alt="LoopSend Logo" class="icon">
+    <h1>LoopSend</h1>
+    <div class="warning"><span>❌</span>We don’t have web support yet!</div>
+     <p>You can join the Discord and use the Discord bot to set up your scripts manually.</p>
+    <p>Post your Discord messages across multiple channels automatically, reaching more people without lifting a finger.</p>
+    <a href="https://dsc.gg/loopsend" class="btn" target="_blank" rel="noopener noreferrer">Join Discord</a>
+  </div>
+  <section class="pricing" id="pricing">
+    <h2>Pricing</h2>
+    <p>Start free. Upgrade when you're ready.</p>
+    <div class="pricing-cards">
+      <div class="card plan">
+        <h3>Free</h3>
+        <p class="price"><span>$0</span> /month</p>
+        <ul>
+          <li>Unlimited messages</li>
+          <li>24/7 Uptime</li>
+          <li>1 Discord account</li>
+          <li>10 channels per campaign</li>
+          <li>Activity logs</li>
+          <li>Messages include watermark</li>
+        </ul>
+        <a href="https://dsc.gg/loopsend" class="btn" target="_blank" rel="noopener noreferrer">Get Started</a>
+      </div>
+      <div class="card plan">
+        <h3>Premium</h3>
+        <p class="price"><span>$1</span> /month</p>
+        <ul>
+          <li>Unlimited messages</li>
+          <li>24/7 uptime</li>
+          <li>Multiple Discord accounts</li>
+          <li>50 channels per campaign</li>
+          <li>Activity logs</li>
+          <li>Messages don't include watermark</li>
+        </ul>
+        <a href="https://dsc.gg/loopsend" class="btn" target="_blank" rel="noopener noreferrer">Upgrade to Premium</a>
+      </div>
+    </div>
+  </section>
+</main>
+<footer>© 2026 LoopSend. All rights reserved.</footer>
+</body>
+</html>
